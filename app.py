@@ -4,7 +4,8 @@ import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
 # Hugging Face model repository
-MODEL_ID = "kprativa/nepali-sentiment-analysis"
+
+MODEL_ID = "kprativa/nepali-sentiment-xlm-roberta"
 
 # Load model and tokenizer
 @st.cache_resource
