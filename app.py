@@ -293,15 +293,13 @@ if st.button("🔍 Analyze Sentiment"):
 # ==========================================
 # 8. FOOTER
 # ==========================================
-
-st.markdown("""
-<div class="footer">
-    🇳🇵 Built for Nepali Language Understanding
-
-    <br><br>
-
-    Powered by Fine-tuned XLM-RoBERTa
-    <br>
-    Natural Language Processing | Artificial Intelligence
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    """
+    <div class="footer">
+        <p>🇳🇵 Built for Nepali Language Understanding</p>
+        <p>Powered by Fine-tuned XLM-RoBERTa</p>
+        <p>Natural Language Processing | Artificial Intelligence</p>
+    </div>
+    """,
+    unsafe_allow_html=True
+)
