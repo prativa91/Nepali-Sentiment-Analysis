@@ -4,9 +4,9 @@ import torch
 import base64
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
-# ----------------------------------
-# PAGE CONFIGURATION
-# ----------------------------------
+# ==========================================
+# 1. PAGE CONFIGURATION
+# ==========================================
 
 st.set_page_config(
     page_title="Nepali Sentiment Analysis",
@@ -14,9 +14,9 @@ st.set_page_config(
     layout="centered"
 )
 
-# ----------------------------------
-# BACKGROUND IMAGE
-# ----------------------------------
+# ==========================================
+# 2. BACKGROUND IMAGE
+# ==========================================
 
 def get_base64_image(image_path):
     with open(image_path, "rb") as image_file:
@@ -29,9 +29,12 @@ try:
     <style>
     .stApp {{
         background-image:
-            linear-gradient(rgba(255,255,255,0.25),
-                            rgba(255,255,255,0.25)),
+            linear-gradient(
+                rgba(255, 255, 255, 0.35),
+                rgba(255, 255, 255, 0.35)
+            ),
             url("data:image/png;base64,{bg_image}");
+
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
@@ -40,77 +43,139 @@ try:
     """, unsafe_allow_html=True)
 
 except FileNotFoundError:
-    st.warning("Background image not found. Please add nepali_background.png.")
+    pass
 
-# ----------------------------------
-# CUSTOM CSS
-# ----------------------------------
+# ==========================================
+# 3. CUSTOM CSS
+# ==========================================
 
 st.markdown("""
 <style>
 
+/* Main page width */
 .block-container {
     max-width: 850px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
+/* Header card */
 .main-card {
-    background: rgba(255,255,255,0.93);
-    padding: 25px;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 30px 25px;
     border-radius: 18px;
-    border: 1px solid rgba(180,30,45,0.15);
-    box-shadow: 0 5px 25px rgba(0,0,0,0.10);
+    border: 1px solid rgba(165, 28, 48, 0.2);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+    margin-bottom: 25px;
 }
 
+/* Main Nepali title */
 .hero-title {
-    color: #A51C30;
+    color: #A51C30 !important;
     text-align: center;
-    font-size: 34px;
+    font-size: 36px;
     font-weight: 800;
+    margin-bottom: 8px;
 }
 
+/* English subtitle */
 .hero-subtitle {
-    color: #263B59;
+    color: #263B59 !important;
     text-align: center;
-    font-size: 17px;
+    font-size: 21px;
+    font-weight: 700;
 }
 
+/* Nepali description */
 .nepali-text {
     text-align: center;
-    color: #263B59;
-    font-size: 20px;
+    color: #263B59 !important;
+    font-size: 19px;
     font-weight: 600;
+    margin-top: 22px;
 }
 
+/* English description */
+.description {
+    text-align: center;
+    color: #444444 !important;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Input heading */
+.input-heading {
+    color: #A51C30 !important;
+    font-size: 23px !important;
+    font-weight: 800 !important;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+/* Text area label */
+.stTextArea label,
+.stTextArea label p {
+    color: #263B59 !important;
+    font-weight: 700 !important;
+    font-size: 16px !important;
+}
+
+/* Text area */
+.stTextArea textarea {
+    background-color: rgba(255, 255, 255, 0.96) !important;
+    color: #202020 !important;
+    border: 1.5px solid #A51C30 !important;
+    border-radius: 12px !important;
+    font-size: 16px !important;
+}
+
+/* Analyze button */
 div.stButton > button {
-    background-color: #B21F35;
-    color: white;
-    border-radius: 10px;
-    border: none;
+    background-color: #A51C30 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
     height: 48px;
-    font-weight: bold;
     width: 100%;
+    font-size: 16px;
+    font-weight: 700;
 }
 
+/* Button hover */
 div.stButton > button:hover {
-    background-color: #172D50;
-    color: white;
+    background-color: #263B59 !important;
+    color: white !important;
 }
 
+/* Section headings */
+h2, h3 {
+    color: #263B59 !important;
+}
+
+/* Footer */
 .footer {
     text-align: center;
-    color: #263B59;
+    color: #263B59 !important;
     font-size: 13px;
-    padding-top: 25px;
+    padding-top: 30px;
+    padding-bottom: 10px;
+    font-weight: 500;
+}
+
+/* Result metric */
+[data-testid="stMetric"] {
+    background: rgba(255, 255, 255, 0.94);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #E5D5D5;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
-# ----------------------------------
-# LOAD MODEL
-# ----------------------------------
+# ==========================================
+# 4. LOAD FINE-TUNED MODEL
+# ==========================================
 
 MODEL_ID = "kprativa/nepali-sentiment-xlm-roberta"
 
@@ -121,11 +186,16 @@ def load_model():
     model.eval()
     return tokenizer, model
 
-tokenizer, model = load_model()
+try:
+    tokenizer, model = load_model()
+except Exception as e:
+    st.error("Unable to load the sentiment analysis model.")
+    st.exception(e)
+    st.stop()
 
-# ----------------------------------
-# APPLICATION HEADER
-# ----------------------------------
+# ==========================================
+# 5. APPLICATION HEADER
+# ==========================================
 
 st.markdown("""
 <div class="main-card">
@@ -138,13 +208,13 @@ st.markdown("""
         Nepali Sentiment Analysis
     </div>
 
-    <br>
-
     <div class="nepali-text">
         नेपाली भाषाका वाक्यहरूको भावना पहिचान गरौँ।
     </div>
 
-    <p style="text-align:center; color:#555;">
+    <br>
+
+    <p class="description">
         Understand the emotions behind Nepali text using
         Artificial Intelligence and Natural Language Processing.
     </p>
@@ -152,23 +222,25 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.write("")
+# ==========================================
+# 6. USER INPUT
+# ==========================================
 
-# ----------------------------------
-# USER INPUT
-# ----------------------------------
-
-st.subheader("✍️ Enter Your Nepali Text")
+st.markdown(
+    '<p class="input-heading">✍️ Enter Your Nepali Text</p>',
+    unsafe_allow_html=True
+)
 
 sentence = st.text_area(
     "नेपाली वाक्य लेख्नुहोस्:",
     placeholder="उदाहरण: यो चलचित्र निकै राम्रो छ...",
-    height=130
+    height=130,
+    label_visibility="visible"
 )
 
-# ----------------------------------
-# SENTIMENT PREDICTION
-# ----------------------------------
+# ==========================================
+# 7. SENTIMENT PREDICTION
+# ==========================================
 
 if st.button("🔍 Analyze Sentiment"):
 
@@ -199,12 +271,17 @@ if st.button("🔍 Analyze Sentiment"):
 
         if predicted.lower() in ["positive", "label_1"]:
             st.success("😊 Positive Sentiment | सकारात्मक भावना")
+
         elif predicted.lower() in ["negative", "label_0"]:
             st.error("☹️ Negative Sentiment | नकारात्मक भावना")
+
         else:
             st.info(f"Predicted Sentiment: {predicted}")
 
-        st.metric("Prediction Confidence", f"{confidence:.2f}%")
+        st.metric(
+            label="Prediction Confidence",
+            value=f"{confidence:.2f}%"
+        )
 
         st.subheader("Sentiment Probabilities")
 
@@ -215,15 +292,18 @@ if st.button("🔍 Analyze Sentiment"):
     else:
         st.warning("Please enter a Nepali sentence first.")
 
-# ----------------------------------
-# FOOTER
-# ----------------------------------
+# ==========================================
+# 8. FOOTER
+# ==========================================
 
 st.markdown("""
 <div class="footer">
     🇳🇵 Built for Nepali Language Understanding
+
     <br><br>
-    Powered by Fine-tuned XLM-RoBERTa |
-    Natural Language Processing
+
+    Powered by Fine-tuned XLM-RoBERTa
+    <br>
+    Natural Language Processing | Artificial Intelligence
 </div>
 """, unsafe_allow_html=True)
