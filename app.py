@@ -197,8 +197,8 @@ except Exception as e:
 # 5. APPLICATION HEADER
 # ==========================================
 
-st.title("🇳🇵 नेपाली भावना विश्लेषण")
-st.subheader("Nepali Sentiment Analysis")
+
+st.title("Nepali Sentiment Analysis")
 
 st.markdown(
     """
