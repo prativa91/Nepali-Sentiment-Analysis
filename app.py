@@ -197,26 +197,18 @@ except Exception as e:
 # 5. APPLICATION HEADER
 # ==========================================
 
+st.title("🇳🇵 नेपाली भावना विश्लेषण")
+st.subheader("Nepali Sentiment Analysis")
+
 st.markdown(
     """
-    <div class="main-card">
-        <div class="hero-title">
-            🇳🇵 नेपाली भावना विश्लेषण
-        </div>
-
-        <div class="hero-subtitle">
-            Nepali Sentiment Analysis
-        </div>
-
-        <div class="nepali-text">
-            नेपाली भाषाका वाक्यहरूको भावना पहिचान गरौँ।
-        </div>
-
-        <p class="description">
-            Understand the emotions behind Nepali text using
-            Artificial Intelligence and Natural Language Processing.
-        </p>
-    </div>
+    <p style="color:#263B59; font-size:19px; text-align:center;">
+        नेपाली भाषाका वाक्यहरूको भावना पहिचान गरौँ।
+    </p>
+    <p style="color:#444444; text-align:center;">
+        Understand the emotions behind Nepali text using
+        Artificial Intelligence and Natural Language Processing.
+    </p>
     """,
     unsafe_allow_html=True
 )
