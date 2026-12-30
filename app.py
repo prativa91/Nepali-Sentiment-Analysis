@@ -34,7 +34,6 @@ try:
                 rgba(255, 255, 255, 0.35)
             ),
             url("data:image/png;base64,{bg_image}");
-
         background-size: cover;
         background-position: center;
         background-attachment: fixed;
@@ -52,14 +51,12 @@ except FileNotFoundError:
 st.markdown("""
 <style>
 
-/* Main page width */
 .block-container {
     max-width: 850px;
     padding-top: 2rem;
     padding-bottom: 3rem;
 }
 
-/* Header card */
 .main-card {
     background: rgba(255, 255, 255, 0.94);
     padding: 30px 25px;
@@ -69,7 +66,6 @@ st.markdown("""
     margin-bottom: 25px;
 }
 
-/* Main Nepali title */
 .hero-title {
     color: #A51C30 !important;
     text-align: center;
@@ -78,7 +74,6 @@ st.markdown("""
     margin-bottom: 8px;
 }
 
-/* English subtitle */
 .hero-subtitle {
     color: #263B59 !important;
     text-align: center;
@@ -86,7 +81,6 @@ st.markdown("""
     font-weight: 700;
 }
 
-/* Nepali description */
 .nepali-text {
     text-align: center;
     color: #263B59 !important;
@@ -95,7 +89,6 @@ st.markdown("""
     margin-top: 22px;
 }
 
-/* English description */
 .description {
     text-align: center;
     color: #444444 !important;
@@ -103,7 +96,6 @@ st.markdown("""
     line-height: 1.7;
 }
 
-/* Input heading */
 .input-heading {
     color: #A51C30 !important;
     font-size: 23px !important;
@@ -112,7 +104,6 @@ st.markdown("""
     margin-bottom: 12px;
 }
 
-/* Text area label */
 .stTextArea label,
 .stTextArea label p {
     color: #263B59 !important;
@@ -120,7 +111,6 @@ st.markdown("""
     font-size: 16px !important;
 }
 
-/* Text area */
 .stTextArea textarea {
     background-color: rgba(255, 255, 255, 0.96) !important;
     color: #202020 !important;
@@ -129,7 +119,6 @@ st.markdown("""
     font-size: 16px !important;
 }
 
-/* Analyze button */
 div.stButton > button {
     background-color: #A51C30 !important;
     color: white !important;
@@ -141,18 +130,15 @@ div.stButton > button {
     font-weight: 700;
 }
 
-/* Button hover */
 div.stButton > button:hover {
     background-color: #263B59 !important;
     color: white !important;
 }
 
-/* Section headings */
 h2, h3 {
     color: #263B59 !important;
 }
 
-/* Footer */
 .footer {
     text-align: center;
     color: #263B59 !important;
@@ -162,7 +148,6 @@ h2, h3 {
     font-weight: 500;
 }
 
-/* Result metric */
 [data-testid="stMetric"] {
     background: rgba(255, 255, 255, 0.94);
     padding: 15px;
@@ -197,20 +182,55 @@ except Exception as e:
 # 5. APPLICATION HEADER
 # ==========================================
 
-
-st.title("Nepali Sentiment Analysis")
-
 st.markdown(
     """
     <h1 class="hero-title">
         <span style="font-size:24px;">🇳🇵</span>
         नेपाली भावना विश्लेषण
     </h1>
+    <h3 class="hero-subtitle">
+        Nepali Sentiment Analysis
+    </h3>
+    <p class="nepali-text">
+        नेपाली भाषाका वाक्यहरूको भावना पहिचान गरौँ।
+    </p>
+    <p class="description">
+        Understand the emotions behind Nepali text using
+        Artificial Intelligence and Natural Language Processing.
+    </p>
     """,
     unsafe_allow_html=True
 )
+
 # ==========================================
-# 6. USER INPUT
+# 6. SAMPLE REVIEWS
+# ==========================================
+
+st.subheader("💡 Try Sample Reviews")
+
+sample_reviews = {
+    # POSITIVE REVIEWS
+    "🟢 Positive 1": "यो रेस्टुरेन्टको खाना निकै मिठो थियो।",
+    "🟢 Positive 2": "कर्मचारीहरूको व्यवहार एकदमै राम्रो थियो।",
+    "🟢 Positive 3": "रेस्टुरेन्टको वातावरण सफा र शान्त थियो।",
+    "🟢 Positive 4": "खानाको मूल्य उचित थियो र सेवा उत्कृष्ट थियो।",
+    "🟢 Positive 5": "यहाँको खाना स्वादिष्ट र ताजा थियो।",
+
+    # NEGATIVE REVIEWS
+    "🔴 Negative 1": "खाना चिसो थियो र स्वाद पनि राम्रो थिएन।",
+    "🔴 Negative 2": "कर्मचारीहरूको व्यवहार निकै नराम्रो थियो।",
+    "🔴 Negative 3": "रेस्टुरेन्ट फोहोर र अव्यवस्थित थियो।",
+    "🔴 Negative 4": "खानाको मूल्य धेरै महँगो थियो।",
+    "🔴 Negative 5": "सेवा निकै ढिलो थियो र मेरो अनुभव नराम्रो रह्यो।"
+}
+
+selected_review = st.selectbox(
+    "Choose a sample review:",
+    ["Select a review"] + list(sample_reviews.keys())
+)
+
+# ==========================================
+# 7. USER INPUT
 # ==========================================
 
 st.markdown(
@@ -218,15 +238,23 @@ st.markdown(
     unsafe_allow_html=True
 )
 
+# Automatically fill the text area from the dropdown.
+default_sentence = (
+    sample_reviews[selected_review]
+    if selected_review != "Select a review"
+    else ""
+)
+
 sentence = st.text_area(
     "नेपाली वाक्य लेख्नुहोस्:",
+    value=default_sentence,
     placeholder="उदाहरण: यो चलचित्र निकै राम्रो छ...",
     height=130,
-    label_visibility="visible"
+    key="review_input"
 )
 
 # ==========================================
-# 7. SENTIMENT PREDICTION
+# 8. SENTIMENT PREDICTION
 # ==========================================
 
 if st.button("🔍 Analyze Sentiment"):
@@ -253,7 +281,6 @@ if st.button("🔍 Analyze Sentiment"):
         confidence = scores[predicted] * 100
 
         st.divider()
-
         st.subheader("📊 Sentiment Analysis Result")
 
         if predicted.lower() in ["positive", "label_1"]:
@@ -280,8 +307,9 @@ if st.button("🔍 Analyze Sentiment"):
         st.warning("Please enter a Nepali sentence first.")
 
 # ==========================================
-# 8. FOOTER
+# 9. FOOTER
 # ==========================================
+
 st.markdown(
     """
     <div class="footer">
