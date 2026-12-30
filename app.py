@@ -200,18 +200,18 @@ except Exception as e:
 st.title("🇳🇵 नेपाली भावना विश्लेषण")
 st.subheader("Nepali Sentiment Analysis")
 
-st.markdown(
-    """
-    <p style="color:#263B59; font-size:19px; text-align:center;">
-        नेपाली भाषाका वाक्यहरूको भावना पहिचान गरौँ।
-    </p>
-    <p style="color:#444444; text-align:center;">
-        Understand the emotions behind Nepali text using
-        Artificial Intelligence and Natural Language Processing.
-    </p>
-    """,
-    unsafe_allow_html=True
-)
+# st.markdown(
+#     """
+#     <p style="color:#263B59; font-size:19px; text-align:center;">
+#         नेपाली भाषाका वाक्यहरूको भावना पहिचान गरौँ।
+#     </p>
+#     <p style="color:#444444; text-align:center;">
+#         Understand the emotions behind Nepali text using
+#         Artificial Intelligence and Natural Language Processing.
+#     </p>
+#     """,
+#     unsafe_allow_html=True
+# )
 # ==========================================
 # 6. USER INPUT
 # ==========================================
